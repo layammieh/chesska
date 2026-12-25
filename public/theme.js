@@ -8,7 +8,7 @@ const BOARDS = {
   green: ['Green', '#eeeed2', '#769656', '#ffe03d'],
   wood: ['Wood', '#f0d9b5', '#b58863', '#a8cc1f'],
   purple: ['Purple', '#ece6f4', '#8f7bb5', '#ffd34d'],
-  grey: ['Grey', '#e6e8e9', '#8f979c', '#ffd34d'],
+  pink: ['Pink', '#fdeaf2', '#e78fb3', '#ffe03d'],
   coral: ['Coral', '#fbe6df', '#d98b78', '#ffe03d'],
 };
 const GROUNDS = {
@@ -113,6 +113,7 @@ try {
   const saved = JSON.parse(localStorage.getItem(KEY)) || {};
   const pic = localStorage.getItem(PICTURE);
   if (pic?.startsWith('data:image/jpeg;base64,')) picture = pic;
+  if (saved.board === 'grey') saved.board = 'pink'; // pink replaced grey
   if (Object.hasOwn(BOARDS, saved.board)) theme.board = saved.board;
   if (Object.hasOwn(SETS, saved.pieces)) theme.pieces = saved.pieces;
   if (Number.isFinite(saved.size) && saved.size >= MIN) theme.size = saved.size;
