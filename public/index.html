@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chesska</title>
+<meta name="description" content="Play chess as White or Black with a live evaluation bar and a coach who explains your mistakes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'><path fill='%23fff' d='M0 0h2v2H0z'/><path fill='%231d5068' d='M1 0h1v1H1zM0 1h1v1H0z'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Chesska</h1>
+  <nav>
+    <button id="hint">Hint</button>
+    <button id="undo">Take back</button>
+    <button id="flip">Flip board</button>
+    <button id="theme">Customize</button>
+    <button id="new" class="primary">New game</button>
+  </nav>
+</header>
+
+<main>
+  <section class="play" aria-label="Chess game">
+    <div id="bar" role="img" aria-label="Evaluation"><div id="fill"></div><span id="score">0.0</span></div>
+    <div id="boardwrap">
+      <div id="board" role="group" aria-label="Chessboard"></div>
+      <svg id="arrows" viewBox="0 0 8 8" aria-hidden="true"></svg>
+      <div id="resize" title="Drag to resize the board. Double-click to fit the screen." aria-hidden="true"></div>
+      <div id="promo" hidden role="dialog" aria-label="Choose a piece"></div>
+    </div>
+    <div id="under">
+      <p id="status" role="status"></p>
+      <label for="arrowmode">Arrows
+        <select id="arrowmode">
+          <option value="played">Moves played</option>
+          <option value="best">Moves played + best move</option>
+          <option value="off">Off</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <aside>
+    <section id="coach" aria-label="Coach Shelly">
+      <div id="portrait"></div>
+      <div id="speech" aria-live="polite">
+        <span id="badge" hidden></span>
+        <h2 id="title"></h2>
+        <p id="text"></p>
+        <p id="tip" hidden></p>
+        <div id="actions"></div>
+      </div>
+    </section>
+    <section id="history" aria-label="Moves">
+      <h2>Moves</h2>
+      <p id="empty">Each move appears here with its own evaluation bar.</p>
+      <ol id="moves"></ol>
+    </section>
+  </aside>
+</main>
+<footer><a href="credits.html">Credits and licences</a></footer>
+
+<dialog id="setup">
+  <form method="dialog">
+    <div id="setupface"></div>
+    <div>
+      <h2>Which side do you want to play?</h2>
+      <fieldset class="sides"><legend class="sr">Your side</legend>
+        <label><input type="radio" name="side" value="w" checked><span id="pickw"></span>White</label>
+        <label><input type="radio" name="side" value="b"><span id="pickb"></span>Black</label>
+        <label><input type="radio" name="side" value="r"><span id="pickr"></span>Random</label>
+      </fieldset>
+      <label for="level">Opponent strength</label>
+      <select id="level">
+        <option value="0">Beginner</option><option value="1" selected>Easy</option>
+        <option value="2">Medium</option><option value="3">Hard</option><option value="4">Full strength</option>
+      </select>
+      <div class="row"><button class="primary" value="start">Start game</button><button value="cancel" id="cancel" formnovalidate>Back to game</button></div>
+    </div>
+  </form>
+</dialog>
+<dialog id="themes" aria-labelledby="themetitle">
+  <form method="dialog">
+    <h2 id="themetitle">Customize</h2>
+    <fieldset><legend>Board</legend><div id="boards" class="swatches six"></div></fieldset>
+    <fieldset><legend>Pieces</legend><div id="sets" class="swatches six"></div></fieldset>
+    <fieldset><legend>Board size</legend><div class="row size">
+      <input type="range" id="size" min="240" max="760" step="1" aria-label="Board size">
+      <button type="button" id="autosize">Fit to screen</button>
+    </div></fieldset>
+    <fieldset><legend>Background</legend>
+      <div id="grounds" class="swatches">
+        <label><input type="radio" name="ground" value="custom"><span id="swatchcustom"></span>My colour</label>
+        <label><input type="radio" name="ground" value="picture"><span id="swatchpicture"></span>My picture</label>
+      </div>
+      <div class="row">
+        <label class="pick" for="customcolor">Pick a colour <input type="color" id="customcolor"></label>
+        <button type="button" id="choosepicture">Choose a picture</button>
+        <input type="file" id="picturefile" accept="image/*" hidden>
+      </div>
+    </fieldset>
+    <p id="themenote" role="status"></p>
+    <div class="row"><button class="primary">Done</button><button type="button" id="resettheme">Reset</button></div>
+  </form>
+</dialog>
+<script type="module" src="theme.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
